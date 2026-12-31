@@ -19,10 +19,12 @@ workflows:
         # ID numérico de la app en App Store Connect (Información de la app > Apple ID).
         APP_STORE_APPLE_ID: "6854487428"
     scripts:
+      # El proyecto usa Swift Package Manager (no hay Podfile): no correr pod install.
+      # flutterfire lo usa la fase de Xcode que sube símbolos a Crashlytics.
       - name: Dependencias
         script: |
           flutter pub get
-          cd ios && pod install
+          dart pub global activate flutterfire_cli
       - name: Perfiles de firma
         script: xcode-project use-profiles
       - name: Compilar IPA
