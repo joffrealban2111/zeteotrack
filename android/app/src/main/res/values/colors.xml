@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores de marca Zeteotrack (los mismos de tailwind.config.js del proyecto web) -->
+    <color name="zeteo_blue">#2A3686</color>
+    <color name="zeteo_blue_dark">#1C2560</color>
+    <color name="zeteo_orange">#E79A24</color>
+</resources>

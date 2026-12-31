@@ -1,0 +1,40 @@
+# Compilación de la app Zeteotrack para iPhone en Codemagic (Mac en la nube) y subida a TestFlight.
+# Requisitos en Codemagic: Teams > Integrations > Developer Portal con la llave de la API de
+# App Store Connect, guardada con el nombre "Zeteotrack ASC".
+workflows:
+  ios-release:
+    name: iOS - App Store
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Zeteotrack ASC
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.zeteotrack.manager
+      vars:
+        # ID numérico de la app en App Store Connect (Información de la app > Apple ID).
+        APP_STORE_APPLE_ID: "PON_AQUI_EL_APPLE_ID"
+    scripts:
+      - name: Dependencias
+        script: |
+          flutter pub get
+          cd ios && pod install
+      - name: Perfiles de firma
+        script: xcode-project use-profiles
+      - name: Compilar IPA
+        script: |
+          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          flutter build ipa --release \
+            --build-number=$((LAST + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

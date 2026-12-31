@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "987134440966",
+    "project_id": "zeteotrack",
+    "storage_bucket": "zeteotrack.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987134440966:android:60f21e159262015a12f587",
+        "android_client_info": {
+          "package_name": "com.zeteotrack.manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCxouMhT4oSmVMB8AvTXRJ2gA0f1ksBKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
