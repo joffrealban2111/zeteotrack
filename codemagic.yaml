@@ -17,7 +17,7 @@ workflows:
         bundle_identifier: com.zeteotrack.manager
       vars:
         # ID numérico de la app en App Store Connect (Información de la app > Apple ID).
-        APP_STORE_APPLE_ID: "PON_AQUI_EL_APPLE_ID"
+        APP_STORE_APPLE_ID: "6854487428"
     scripts:
       - name: Dependencias
         script: |
